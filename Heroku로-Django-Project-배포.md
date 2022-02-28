@@ -93,7 +93,7 @@
   * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 이후에<br/>
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
 
-    <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155956380-cd19fb50-2842-42e7-998d-299b82c970af.png">
+    <img width="800" alt="image" src="https://user-images.githubusercontent.com/66625672/155956380-cd19fb50-2842-42e7-998d-299b82c970af.png">
 
   * 이는 Heroku에서 지원하는 Python 버전이 지정되어 있기 때문이다. ([Specifying a Python version](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version) 참고)
 
@@ -114,7 +114,7 @@
 
 * 이후 [Heroku Dashboard](https://dashboard.heroku.com/apps)에 들어가면 등록한 이름의 App이 생성되어 있다.
 
-  <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155956924-6022e48d-3f4b-4b38-a37e-dbed0367a1b2.png">
+  <img width="800" alt="image" src="https://user-images.githubusercontent.com/66625672/155956924-6022e48d-3f4b-4b38-a37e-dbed0367a1b2.png">
 
 ## 7. 배포
 * `git remote`에 Heroku를 추가한다.
@@ -156,7 +156,7 @@
 ### ※ 주의할 점
   * `git push heroku master` 명령어 입력 시 아래와 같이 오류 문구가 출력될 수 있다.
     
-    <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155964685-490e743a-e53e-4627-a81b-592c20a4072f.png">
+    <img width="800" alt="image" src="https://user-images.githubusercontent.com/66625672/155964685-490e743a-e53e-4627-a81b-592c20a4072f.png">
   
   * 위와 같은 오류가 발생한다면 다음의 명령어를 입력한 뒤 다시 `git push heroku master` 명령어를 실행한다.
     
@@ -173,7 +173,7 @@
 ### ※ 추가
   * `heroku ps` 명령어로 배포된 버전이 잘 돌아가고 있는지 확인할 수 있다.
 
-    <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155962835-520c2578-f907-484e-8862-9dcfc39f1cff.png">
+    <img width="800" alt="image" src="https://user-images.githubusercontent.com/66625672/155962835-520c2578-f907-484e-8862-9dcfc39f1cff.png">
 
   * `heroku ps:scale web=1` 또는 `heroku ps:scale web=0` 명령어로 스케일 조정 및 App 구동/정지가 가능하다.
 
