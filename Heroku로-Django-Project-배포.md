@@ -76,7 +76,7 @@
   web: gunicorn config.wsgi --log-file -
   ```
 
-※ 주의할 점
+### ※ 주의할 점
   * **README.md**, **requirements.txt**와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
   * Procfile은 **확장자가 없는 파일**로 생성해야 한다.
   * 우리의 메인 프로젝트의 이름은 **config**이다. ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
@@ -88,7 +88,7 @@
   python-3.8.5
   ```
 
-※ 유의할 점
+### ※ 유의할 점
   * 우리 프로젝트는 Python 버전을 3.8.5를 기준으로 했기 때문에 위와 같이 runtime.txt를 구성했다.
   * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 이후에<br/>
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
@@ -135,7 +135,25 @@
   git push heroku master
   ```
 
-※ 주의할 점
+* 아직 DB에 프로젝트의 모델에 대한 설정이 없으므로 **마이그레이션**을 해준다.
+
+  ```
+  heroku run python manage.py migrate
+  ```
+
+* 이후 **슈퍼 유저**를 생성해 준다.
+
+  ```
+  heroku run python manage.py createsuperuser
+  ```
+
+* 정상적으로 Push가 완료되었다면 다음의 명령어로 배포된 버전을 브라우저로 열 수 있다.
+
+  ```
+  heroku open
+  ```
+
+### ※ 주의할 점
   * `git push heroku master` 명령어 입력 시 아래와 같이 오류 문구가 출력될 수 있다.
     
     ```
@@ -157,16 +175,15 @@
     heroku config:unset DISABLE_COLLECTSTATIC
     ```
 
-* Push가 완료되었다면 다음의 명령어로 배포된 버전을 브라우저로 열 수 있다.
-
-  ```
-  heroku open
-  ```
-
-※ 추가
+### ※ 추가
   * `heroku ps` 명령어로 배포된 버전이 잘 돌아가고 있는지 확인할 수 있다.
 
     <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155962835-520c2578-f907-484e-8862-9dcfc39f1cff.png">
 
-  * 
+  * `heroku ps:scale web=1` 또는 `heroku ps:scale web=0` 명령어로 스케일 조정 및 App 구동/정지가 가능하다.
 
+  * Heroku 내에서 Shell에 접속해야 하는 경우 `heroku run python manage.py shell` 명령어를 입력한다.
+
+  * 배포 버전의 **남은 할당량**을 확인해야 하는 경우 `heroku ps -a [App이름]` 명령어를 입력한다.
+
+  * 로그 확인은 `heroku logs --tail --app [App이름]` 명령어를 입력하면 된다.
