@@ -156,12 +156,7 @@
 ### ※ 주의할 점
   * `git push heroku master` 명령어 입력 시 아래와 같이 오류 문구가 출력될 수 있다.
     
-    ```
-    remote:
-    To https://git.heroku.com/itrencotech-makeit.git
-     ! [remote rejected] master -> master (pre-receive hook declined)
-    error: failed to push some refs to 'https://git.heroku.com/itrencotech-makeit.git'
-    ```
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155964685-490e743a-e53e-4627-a81b-592c20a4072f.png">
   
   * 위와 같은 오류가 발생한다면 다음의 명령어를 입력한 뒤 다시 `git push heroku master` 명령어를 실행한다.
     
