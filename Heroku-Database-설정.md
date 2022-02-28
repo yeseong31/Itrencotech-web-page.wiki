@@ -19,32 +19,44 @@
 * 우리 프로젝트에서는 MySQL을 사용했기 때문에 **ClearDB MySQL**만을 남겨두고, Heroku Postgres는 Detach 시켰다.
 
 ## 2. ClearDB MySQL 설정 값 확인
-* Add-on 되어 있는 ClearDB MySQL을 클릭하면 다음과 같이 NAVISITE라는 사이트로 이동된다.
+* App 메인 화면에서 `Settings` ▶ `Config Vars` ▶ `Reveal Config Vars`를 클릭해서 **CLEARDB_DATABASE_URL** 값을 확인한다. 
 
-  ![image](https://user-images.githubusercontent.com/66625672/155995124-9c0e35d3-e482-450b-a974-a6c585bc7a38.png)
+  ![image](https://user-images.githubusercontent.com/66625672/155997789-ef674a27-7641-468b-bb68-7aeb3dd303b1.png)
 
-* 이미 생성되어 있는 DB의 이름을 누른 뒤 System Information을 클릭해 보면 DB에 대한 Username과 Password 정보를 확인할 수 있다.
+* 이 값은 Django 프로젝트 내의 settings.py 영역을 수정하는 데 사용되므로 잘 기억해 놓자. (우리 프로젝트는 **my_settings.py**)
 
-  ![image](https://user-images.githubusercontent.com/66625672/155995793-41d8c576-ed12-4609-98c1-3726367f06b2.png)
-
-* 이 과정까지 해서 확인할 수 있는 정보는 다음의 세 가지이다.
-  * DB 이름
-  * Username
-  * Password
+  ```
+  mysql://[사용자이름]:[비밀번호]@[호스트]/[DB이름]?reconnect=true
+  ```
 
 ## 3. my_settings.py 설정
-* 위의 3가지 값을 config/my_settings.py의 DATABASES 영역에 적용한다.
+### ※ 중요 
+* Django 프로젝트의 내용 수정에 앞서 아래의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 한다.
+
+  ```
+  pip install mysqlclient
+  ```
+
+* **CLEARDB_DATABASE_URL** 값을 통해 확인할 수 있는 정보는 다음의 4가지이다.
+  * 사용자이름
+  * 비밀번호
+  * 호스트
+  * DB이름
+
+* 위의 4가지 값을 config/my_settings.py의 DATABASES 영역에 채워 넣는다.
 
   ```python
+  """ config/my_settings.py """
+
   DATABASES = {
       'default': {
-          'ENGINE': 'django.db.backends.mysql',  # mysqlclient 라이브러리 설치
+          'ENGINE': 'django.db.backends.mysql',
           # —————————— heroku ClearDB ——————————
-          'NAME': '',           # database 이름
-          'USER': '',           # user 이름
+          'NAME': '',           # DB이름
+          'USER': '',           # 사용자이름
           'PASSWORD': '',       # 비밀번호
           'HOST': '',           # 호스트
-          'PORT': '3306',       # Port 번호
+          'PORT': '3306',       
           'OPTIONS': {
               'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
               'charset': 'utf8',
@@ -53,3 +65,15 @@
       }
   }
   ```
+
+* **마이그레이션**을 통해 해당 DB에 프로젝트에 사용되는 테이블 등을 추가한다.
+
+  ```
+  python manage.py migrate
+  ```
+
+* MySQL Workbench, HeidiSQL 등의 Tool을 통해 위의 4가지 정보를 이용하여 Connection을 시도한다.
+* 성공적으로 Connection이 완료된다면 아래와 같이 DB 정보가 저장된 모습을 볼 수 있다.
+
+  ![image](https://user-images.githubusercontent.com/66625672/155999690-c0e23750-714f-4a8b-960b-11f9689619b8.png)
+  
