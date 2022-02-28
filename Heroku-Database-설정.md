@@ -30,13 +30,6 @@
   ```
 
 ## 3. my_settings.py 설정
-### ※ 중요 
-* Django 프로젝트의 내용 수정에 앞서 아래의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 한다.
-
-  ```
-  pip install mysqlclient
-  ```
-
 * **CLEARDB_DATABASE_URL** 값을 통해 확인할 수 있는 정보는 다음의 4가지이다.
   * 사용자이름
   * 비밀번호
@@ -76,4 +69,10 @@
 * 성공적으로 Connection이 완료된다면 아래와 같이 DB 정보가 저장된 모습을 볼 수 있다.
 
   ![image](https://user-images.githubusercontent.com/66625672/155999690-c0e23750-714f-4a8b-960b-11f9689619b8.png)
-  
+
+### ※ 중요 
+* Django 프로젝트의 내용 수정에 앞서 위의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 한다.
+
+  ```
+  pip install mysqlclient
+  ```  
