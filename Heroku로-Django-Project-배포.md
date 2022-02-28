@@ -1,0 +1,57 @@
+## 1. Heroku 설치
+* Django Project 배포에 필요한 Heroku 관련 패키지를 설치한다.
+* 가상 환경에 들어가 다음의 명령어를 cmd 창 또는 Pycharm 내 Terminal 창에 입력한다.
+
+  ```
+  pip install dj-database-url
+  pip install psycopg2-binary
+  pip install gunicorn
+  pip install whitenoise
+  ```
+
+* 위의 명령어들이 필요한 이유는 다음과 같다.
+  * `dj-database-url`과 `psycopg2-binary`는 Heroku의 DB인 **postgresql**을 위한 패키지를 구성한다.
+  * `gunicorn`은 Heroku를 통한 프로젝트의 배포를 위해 필요한 패키지이다.
+  * `whitenoise`는 static 파일의 사용을 위한 MiddleWare이다.
+
+## 2. requirements.txt 갱신
+* 다음의 명령어로 requirements.txt의 내용을 갱신한다.
+
+  ```
+  pip freeze > requirements.txt
+  ``` 
+
+*  갱신된 내용을 프로젝트 사용 시 반영하기 위해서는 다음의 명령어를 사용한다.
+
+  ```
+  pip install -r requirements.txt
+  ```
+
+## 3. settings.py 설정
+* 프로젝트를 배포하기 위해서는 내부에서 사용하는 민감한 정보들을 감출 필요가 있다.
+* 코드 변경에 앞서 우리 프로젝트에서는 config/my_settings.py도 함께 사용하므로 설정에 유의하자.
+* config/settings.py의 코드를 다음과 같이 변경 및 추가한다.
+
+  * config/settings.py
+  > ```python
+  > import os
+  > ...
+  > # SECURITY WARNING: keep the secret key used in production secret!
+  > SECRET_KEY = my_settings.SECRET_KEY
+  > # SECURITY WARNING: don't run with debug turned on in production!
+  > # DEBUG = True
+  > DEBUG = bool(os.environ.get('DJANGO_DEBUG', True))
+  > ...
+  > MIDDLEWARE = [
+  >     'whitenoise.middleware.WhiteNoiseMiddleware',
+  >      ...
+  > ]
+  > ...
+  > # 맨 마지막에 추가
+  > # Heroku Database settings
+  > db_from_env = dj_database_url.config(conn_max_age=500)
+  > DATABASES['default'].update(db_from_env)
+  > ```
+
+
+  
