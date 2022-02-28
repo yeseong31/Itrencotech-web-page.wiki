@@ -92,10 +92,10 @@
   * 우리 프로젝트는 Python 버전을 3.8.5를 기준으로 했기 때문에 위와 같이 runtime.txt를 구성했다.
   * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 이후에<br/>
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
-  
-  <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155947716-35250bb5-d46b-4b4a-b2aa-785c92b7b9cb.png">
-
   * 이는 Heroku에서 지원하는 Python 버전이 지정되어 있기 때문이다. ([Specifying a Python version](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version) 참고)
+
+  <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155956125-eab45be4-3eb0-43c9-9c76-281f5894ce0e.png">
+
 
 ## 6. Heroku 설치 및 로그인
 * 먼저 본인의 운영체제에 맞는 [Heroku를 설치](https://devcenter.heroku.com/articles/getting-started-with-python#set-up)한다.
