@@ -77,10 +77,9 @@
   ```
 
 * 주의할 점
-  * README.md, requirements.txt와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
-  * Procfile은 **_확장자가 없는 파일_**로 생성해야 한다.
-  * 우리는 개발 초기에 프로젝트를 생성할 때 `django-admin startproject config .` 명령어를 사용하여<br/>메인 프로젝트의 이름이 **config**이다.  ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
-
+  * **README.md**, **requirements.txt**와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
+  * Procfile은 **확장자가 없는 파일**로 생성해야 한다.
+  * 우리의 메인 프로젝트의 이름이 **config**이다. ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
 
 ## 5. runtime.txt 생성
 * Heroku 배포를 위해 runtime.txt 파일도 다음과 같이 생성해 준다.
@@ -91,17 +90,23 @@
 
 * 유의할 점
   * 우리 프로젝트는 Python 버전을 3.8.5를 기준으로 했기 때문에 위와 같이 runtime.txt를 구성했다.
-  * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 후<br/>
+  * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 이후에<br/>
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
   
   <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155947716-35250bb5-d46b-4b4a-b2aa-785c92b7b9cb.png">
 
   * 이는 Heroku에서 지원하는 Python 버전이 지정되어 있기 때문이다. ([Specifying a Python version](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version) 참고)
 
+## 6. Heroku 설치 및 로그인
+* 먼저 본인의 운영체제에 맞는 [Heroku를 설치](https://devcenter.heroku.com/articles/getting-started-with-python#set-up)한다.
+* 설치 후 다음의 명령어를 입력하여 Heroku 서비스에 로그인 한다.
 
- 
+  ```
+  heroku login
+  ```
 
- 
+* 로그인이 완료되면 다음의 명령어로 App을 생성한다.
+
+  ```
   
- 
-  
+  ```
