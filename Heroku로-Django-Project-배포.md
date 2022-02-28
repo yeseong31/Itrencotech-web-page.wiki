@@ -32,9 +32,8 @@
 * 코드 변경에 앞서 우리 프로젝트에서는 config/my_settings.py도 함께 사용하므로 설정에 유의하자.
 * config/settings.py의 코드를 다음과 같이 변경 및 추가한다.
 
-  * config/settings.py
-
   > ```python
+  > """config/settings.py"""
   > import os
   > 
   > ...
@@ -61,9 +60,8 @@
 * SECRET_KEY의 경우 config/my_settings.py로 이동하여 별도의 설정을 해준다.
 * 본인의 SECRET_KEY를 `os.environ.get()` 함수의 두 번째 매개변수에 입력하면 된다.
 
-  * config/my_settings.py
-
   > ```python
+  > """config/my_settings.py"""
   > # SECURITY WARNING: keep the secret key used in production secret!
   > SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '') 
   > ```
