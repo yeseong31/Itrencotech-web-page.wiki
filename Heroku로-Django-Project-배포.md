@@ -34,6 +34,7 @@
 
   > ```python
   > """config/settings.py"""
+  > 
   > import os
   > 
   > ...
@@ -62,6 +63,7 @@
 
   > ```python
   > """config/my_settings.py"""
+  > 
   > # SECURITY WARNING: keep the secret key used in production secret!
   > SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '') 
   > ```
