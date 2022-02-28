@@ -35,23 +35,49 @@
   * config/settings.py
   > ```python
   > import os
+  > 
   > ...
-  > # SECURITY WARNING: keep the secret key used in production secret!
-  > SECRET_KEY = my_settings.SECRET_KEY
+  > 
   > # SECURITY WARNING: don't run with debug turned on in production!
   > # DEBUG = True
   > DEBUG = bool(os.environ.get('DJANGO_DEBUG', True))
+  > 
   > ...
+  > 
   > MIDDLEWARE = [
   >     'whitenoise.middleware.WhiteNoiseMiddleware',
   >      ...
   > ]
+  > 
   > ...
+  > 
   > # 맨 마지막에 추가
   > # Heroku Database settings
   > db_from_env = dj_database_url.config(conn_max_age=500)
   > DATABASES['default'].update(db_from_env)
   > ```
 
+* SECRET_KEY의 경우 config/my_settings.py로 이동하여 별도의 설정을 해준다.
+* 본인의 SECRET_KEY를 `os.environ.get()` 함수의 두 번째 매개변수에 입력하면 된다.
 
+  * config/my_settings.py
+  > ```python
+  > # SECURITY WARNING: keep the secret key used in production secret!
+  > SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '') 
+  > ```
+
+## 4. Procfile 생성
+* Heroku에서 프로젝트를 돌리기 위해서는 Procfile이 필요하다.
+* 프로젝트의 최상위 디렉터리에 **Procfile 파일**을 만들어 준다. (참고: [The Procfile](https://devcenter.heroku.com/articles/procfile))
+* 주의할 점으로 Procfile은 **확장자가 없는 파일**로 생성해야 한다.
+
+  ```
+  web: gunicorn config.wsgi --log-file -
+  ```
+  <img width="435" alt="image" src="https://user-images.githubusercontent.com/66625672/155945125-2e973ef0-c53c-4309-89f5-9c244b918911.png">
+
+
+ 
+  
+ 
   
