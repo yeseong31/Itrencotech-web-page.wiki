@@ -74,6 +74,7 @@
 
   * README.md, requirements.txt와 같은 위치에 생성
   * 자세한 내용은 [The Procfile](https://devcenter.heroku.com/articles/procfile) 참고
+<br>
 
   ```
   web: gunicorn config.wsgi --log-file -
