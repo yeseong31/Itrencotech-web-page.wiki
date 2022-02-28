@@ -12,7 +12,7 @@
 * 위의 명령어들이 필요한 이유는 다음과 같다.
   * `dj-database-url`과 `psycopg2-binary`는 Heroku의 DB인 **postgresql**을 위한 패키지를 구성한다.
   * `gunicorn`은 Heroku를 통한 프로젝트의 배포를 위해 필요한 패키지이다.
-  * `whitenoise`는 static 파일의 사용을 위한 **MiddleWare**이다.
+  * `whitenoise`는 static 파일의 사용을 위한 **미들웨어**이다.
 
 ## 2. requirements.txt 갱신
 * 다음의 명령어로 requirements.txt의 내용을 갱신한다.
@@ -33,6 +33,7 @@
 * config/settings.py의 코드를 다음과 같이 변경 및 추가한다.
 
   * config/settings.py
+
   > ```python
   > import os
   > 
@@ -61,23 +62,47 @@
 * 본인의 SECRET_KEY를 `os.environ.get()` 함수의 두 번째 매개변수에 입력하면 된다.
 
   * config/my_settings.py
+
   > ```python
   > # SECURITY WARNING: keep the secret key used in production secret!
   > SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '') 
   > ```
 
 ## 4. Procfile 생성
-* Heroku에서 프로젝트를 돌리기 위해서는 Procfile이 필요하다.
+* Heroku에서 프로젝트를 돌리기 위해서는 Procfile 파일이 필요하다.
 * 프로젝트의 최상위 디렉터리에 **Procfile 파일**을 만들어 준다.
+
   * README.md, requirements.txt와 같은 위치에 생성
   * 자세한 내용은 [The Procfile](https://devcenter.heroku.com/articles/procfile) 참고
-* 주의할 점으로 Procfile은 _**확장자가 없는 파일**_로 생성해야 한다.
+
+* 주의할 점
+  * Procfile은 _**확장자가 없는 파일**_로 생성해야 한다.
+  * 우리 프로젝트는 **메인 프로젝트 이름**을 _**config**_로 설정했음에 유의해야 한다.
+    * 이는 개발 초기에 프로젝트 생성 시 `django-admin startproject config .` 명령어를 사용했기 때문
+    * 자세한 내용은 [점프 투 장고 1-04](https://wikidocs.net/72377) 참고
 
   ```
   web: gunicorn config.wsgi --log-file -
   ```
-  <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155945125-2e973ef0-c53c-4309-89f5-9c244b918911.png">
 
+## 5. runtime.txt 생성
+* Heroku 배포를 위해 runtime.txt 파일도 다음과 같이 생성해 준다.
+
+  ```
+  python-3.8.5
+  ```
+
+* 유의할 점
+  * 우리 프로젝트는 Python 버전을 3.8.5를 기준으로 했기 때문에 위와 같이 runtime.txt를 구성했다.
+  * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 후<br/>
+배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
+  
+  <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155947716-35250bb5-d46b-4b4a-b2aa-785c92b7b9cb.png">
+
+  * 이는 Heroku에서 지원하는 Python 버전이 지정되어 있기 때문이다. ([Specifying a Python version](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version) 참고)
+
+
+ 
 
  
   
