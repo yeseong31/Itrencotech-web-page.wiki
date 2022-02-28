@@ -125,7 +125,7 @@
 
 * 이는 `git remote -v`로 확인할 수 있다.
 
-   <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155958407-92f7134b-f5db-40f0-b571-1800306e797a.png">
+   <img width="800" alt="image" src="https://user-images.githubusercontent.com/66625672/155958407-92f7134b-f5db-40f0-b571-1800306e797a.png">
 
 * 등록이 완료되었다면 Django 프로젝트의 내용을 Heroku로 Push한다.
 
