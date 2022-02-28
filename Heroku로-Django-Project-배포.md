@@ -75,13 +75,13 @@
   * README.md, requirements.txt와 같은 위치에 생성
   * 자세한 내용은 [The Procfile](https://devcenter.heroku.com/articles/procfile) 참고
 
-* 주의할 점
-  * Procfile은 **_확장자가 없는 파일_**로 생성해야 한다.
-  * 우리 프로젝트는 **메인 프로젝트 이름**을 **config**로 설정했음에 유의해야 한다.
-
   ```
   web: gunicorn config.wsgi --log-file -
   ```
+
+* 주의할 점
+  * Procfile은 **_확장자가 없는 파일_**로 생성해야 한다.
+  * 우리 프로젝트는 **메인 프로젝트 이름**을 **config**로 설정했음에 유의해야 한다.
 
     * 이는 개발 초기에 프로젝트 생성 시 `django-admin startproject config .` 명령어를 사용했기 때문
     * 자세한 내용은 [점프 투 장고 1-04](https://wikidocs.net/72377) 참고
