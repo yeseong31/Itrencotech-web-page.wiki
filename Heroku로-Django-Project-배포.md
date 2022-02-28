@@ -33,6 +33,7 @@
 * config/settings.py의 코드를 다음과 같이 변경 및 추가한다.
 
   * config/settings.py
+  >
   > ```python
   > import os
   > ...
