@@ -1,5 +1,5 @@
 ## 1. Heroku 설치
-* Django Project 배포에 필요한 Heroku 관련 패키지를 설치한다.
+* Django 프로젝트 배포에 필요한 Heroku 관련 패키지를 설치한다.
 * 가상 환경에 들어가 다음의 명령어를 cmd 창 또는 Pycharm 내 Terminal 창에 입력한다.
 
   ```
@@ -93,7 +93,7 @@
   * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 이후에<br/>
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
 
-    <img width="800" alt="image" src="https://user-images.githubusercontent.com/66625672/155956380-cd19fb50-2842-42e7-998d-299b82c970af.png">
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155956380-cd19fb50-2842-42e7-998d-299b82c970af.png">
 
   * 이는 Heroku에서 지원하는 Python 버전이 지정되어 있기 때문이다. ([Specifying a Python version](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version) 참고)
 
@@ -106,7 +106,55 @@
   ```
 
 * 로그인이 완료되면 다음의 명령어로 App을 생성한다.
+* 이때 App의 이름은 Django 프로젝트의 이름이 아니라 **Heroku Dashboard에 등록되는 App의 이름**이다.
 
   ```
-  
+  heroku create itrencotech-makeit
   ```
+
+* 이후 [Heroku Dashboard](https://dashboard.heroku.com/apps)에 들어가면 등록한 이름의 App이 생성되어 있다.
+
+  <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155956924-6022e48d-3f4b-4b38-a37e-dbed0367a1b2.png">
+
+## 7. 배포
+* `git remote`에 Heroku를 추가한다.
+
+  ```
+  heroku git:remote -a itrencotech-makeit
+  ```
+
+* 이는 `git remote -v`로 확인할 수 있다.
+
+   <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155958407-92f7134b-f5db-40f0-b571-1800306e797a.png">
+
+* 등록이 완료되었다면 Django 프로젝트의 내용을 Heroku로 Push한다.
+
+  ```
+  git add .
+  git commit -am "commit message"
+  git push heroku master
+  ```
+
+* 주의할 점
+  * `git push heroku master` 명령어 입력 시 아래와 같이 오류 문구가 출력될 수 있다.
+    
+    ```
+    remote:
+    To https://git.heroku.com/itrencotech-makeit.git
+     ! [remote rejected] master -> master (pre-receive hook declined)
+    error: failed to push some refs to 'https://git.heroku.com/itrencotech-makeit.git'
+    ```
+  
+  * 위와 같은 오류가 발생한다면 다음의 명령어를 입력한 뒤 다시 `git push heroku master` 명령어를 실행한다.
+    
+    ```
+    heroku config:set DISABLE_COLLECTSTATIC=1
+    ```
+
+  * 정상적으로 배포가 완료되었다면 `DISABLE_COLLECTSTATIC` 값을 다시 원래 상태로 되돌려 놓는다.
+
+    ```
+    heroku config:unset DISABLE_COLLECTSTATIC
+    ```
+
+* Push가 완료되었다면 
