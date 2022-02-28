@@ -32,8 +32,7 @@
 * 코드 변경에 앞서 우리 프로젝트에서는 config/my_settings.py도 함께 사용하므로 설정에 유의하자.
 * config/settings.py의 코드를 다음과 같이 변경 및 추가한다.
 
-  * config/settings.py<br/>
-  > 
+  * config/settings.py
   > ```python
   > import os
   > ...
