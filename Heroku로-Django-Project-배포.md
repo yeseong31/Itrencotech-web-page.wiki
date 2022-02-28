@@ -94,7 +94,7 @@
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
   * 이는 Heroku에서 지원하는 Python 버전이 지정되어 있기 때문이다. ([Specifying a Python version](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version) 참고)
 
-  <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155956125-eab45be4-3eb0-43c9-9c76-281f5894ce0e.png">
+    <img width="1000" alt="image" src="https://user-images.githubusercontent.com/66625672/155956125-eab45be4-3eb0-43c9-9c76-281f5894ce0e.png">
 
 
 ## 6. Heroku 설치 및 로그인
