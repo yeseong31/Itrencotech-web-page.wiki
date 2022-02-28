@@ -12,7 +12,7 @@
 * 위의 명령어들이 필요한 이유는 다음과 같다.
   * `dj-database-url`과 `psycopg2-binary`는 Heroku의 DB인 **postgresql**을 위한 패키지를 구성한다.
   * `gunicorn`은 Heroku를 통한 프로젝트의 배포를 위해 필요한 패키지이다.
-  * `whitenoise`는 static 파일의 사용을 위한 MiddleWare이다.
+  * `whitenoise`는 static 파일의 사용을 위한 **MiddleWare**이다.
 
 ## 2. requirements.txt 갱신
 * 다음의 명령어로 requirements.txt의 내용을 갱신한다.
@@ -21,7 +21,7 @@
   pip freeze > requirements.txt
   ``` 
 
-*  갱신된 내용을 프로젝트 사용 시 반영하기 위해서는 다음의 명령어를 사용한다.
+* 다른 사용자에 의해 변경된 설정을 프로젝트에 반영하기 위해서는 다음의 명령어를 사용한다.
 
   ```
   pip install -r requirements.txt
