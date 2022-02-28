@@ -12,7 +12,7 @@
 * 위의 명령어들이 필요한 이유는 다음과 같다.
   * `dj-database-url`과 `psycopg2-binary`는 Heroku의 DB인 **postgresql**을 위한 패키지를 구성한다.
   * `gunicorn`은 Heroku를 통한 프로젝트의 배포를 위해 필요한 패키지이다.
-  * `whitenoise`는 static 파일의 사용을 위한 **미들웨어**이다.
+  * `whitenoise`는 static 파일의 사용을 위한 미들웨어이다.
 
 ## 2. requirements.txt 갱신
 * 다음의 명령어로 requirements.txt의 내용을 갱신한다.
@@ -76,10 +76,10 @@
   web: gunicorn config.wsgi --log-file -
   ```
 
-* 주의할 점
+※ 주의할 점
   * **README.md**, **requirements.txt**와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
   * Procfile은 **확장자가 없는 파일**로 생성해야 한다.
-  * 우리의 메인 프로젝트의 이름이 **config**이다. ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
+  * 우리의 메인 프로젝트의 이름은 **config**이다. ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
 
 ## 5. runtime.txt 생성
 * Heroku 배포를 위해 runtime.txt 파일도 다음과 같이 생성해 준다.
@@ -88,7 +88,7 @@
   python-3.8.5
   ```
 
-* 유의할 점
+※ 유의할 점
   * 우리 프로젝트는 Python 버전을 3.8.5를 기준으로 했기 때문에 위와 같이 runtime.txt를 구성했다.
   * 해당 Python 버전이 배포판에 큰 영향을 주지는 않지만 모든 Heroku 관련 설정이 완료된 이후에<br/>
 배포를 위해 `git push heroku master` 명령어를 입력하면 아래 사진과 같이 경고 문구가 출력된다.
@@ -135,7 +135,7 @@
   git push heroku master
   ```
 
-* 주의할 점
+※ 주의할 점
   * `git push heroku master` 명령어 입력 시 아래와 같이 오류 문구가 출력될 수 있다.
     
     ```
@@ -157,4 +157,16 @@
     heroku config:unset DISABLE_COLLECTSTATIC
     ```
 
-* Push가 완료되었다면 
+* Push가 완료되었다면 다음의 명령어로 배포된 버전을 브라우저로 열 수 있다.
+
+  ```
+  heroku open
+  ```
+
+※ 추가
+  * `heroku ps` 명령어로 배포된 버전이 잘 돌아가고 있는지 확인할 수 있다.
+
+    <img width="600" alt="image" src="https://user-images.githubusercontent.com/66625672/155962835-520c2578-f907-484e-8862-9dcfc39f1cff.png">
+
+  * 
+
