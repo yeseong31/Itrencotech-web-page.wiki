@@ -71,7 +71,7 @@
 * 프로젝트의 최상위 디렉터리에 **Procfile 파일**을 만들어 준다.
   * README.md, requirements.txt와 같은 위치에 생성
   * 자세한 내용은 [The Procfile](https://devcenter.heroku.com/articles/procfile) 참고
-* 주의할 점으로 Procfile은 **_확장자가 없는 파일_**로 생성해야 한다.
+* 주의할 점으로 Procfile은 _**확장자가 없는 파일**_로 생성해야 한다.
 
   ```
   web: gunicorn config.wsgi --log-file -
