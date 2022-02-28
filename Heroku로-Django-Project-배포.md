@@ -32,60 +32,55 @@
 * 코드 변경에 앞서 우리 프로젝트에서는 config/my_settings.py도 함께 사용하므로 설정에 유의하자.
 * config/settings.py의 코드를 다음과 같이 변경 및 추가한다.
 
-  > ```python
-  > """config/settings.py"""
-  > 
-  > import os
-  > 
-  > ...
-  > 
-  > # SECURITY WARNING: don't run with debug turned on in production!
-  > # DEBUG = True
-  > DEBUG = bool(os.environ.get('DJANGO_DEBUG', True))
-  > 
-  > ...
-  > 
-  > MIDDLEWARE = [
-  >     'whitenoise.middleware.WhiteNoiseMiddleware',
-  >      ...
-  > ]
-  > 
-  > ...
-  > 
-  > # 맨 마지막에 추가
-  > # Heroku Database settings
-  > db_from_env = dj_database_url.config(conn_max_age=500)
-  > DATABASES['default'].update(db_from_env)
-  > ```
+  ```python
+  """config/settings.py"""
+  
+  import os
+  
+  ...
+  
+  # SECURITY WARNING: don't run with debug turned on in production!
+  # DEBUG = True
+  DEBUG = bool(os.environ.get('DJANGO_DEBUG', True))
+  
+  ...
+  
+  MIDDLEWARE = [
+      'whitenoise.middleware.WhiteNoiseMiddleware',
+       ...
+  ]
+  
+  ...
+  
+  # 맨 마지막에 추가
+  # Heroku Database settings
+  db_from_env = dj_database_url.config(conn_max_age=500)
+  DATABASES['default'].update(db_from_env)
+  ```
 
 * SECRET_KEY의 경우 config/my_settings.py로 이동하여 별도의 설정을 해준다.
 * 본인의 SECRET_KEY를 `os.environ.get()` 함수의 두 번째 매개변수에 입력하면 된다.
 
-  > ```python
-  > """config/my_settings.py"""
-  > 
-  > # SECURITY WARNING: keep the secret key used in production secret!
-  > SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '') 
-  > ```
+  ```python
+  """config/my_settings.py"""
+  
+  # SECURITY WARNING: keep the secret key used in production secret!
+  SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '') 
+  ```
 
 ## 4. Procfile 생성
 * Heroku에서 프로젝트를 돌리기 위해서는 Procfile 파일이 필요하다.
 * 프로젝트의 최상위 디렉터리에 **Procfile 파일**을 만들어 준다.
-
-  * README.md, requirements.txt와 같은 위치에 생성
-  * 자세한 내용은 [The Procfile](https://devcenter.heroku.com/articles/procfile) 참고
-
 
   ```
   web: gunicorn config.wsgi --log-file -
   ```
 
 * 주의할 점
+  * README.md, requirements.txt와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
   * Procfile은 **_확장자가 없는 파일_**로 생성해야 한다.
-  * 우리 프로젝트는 **메인 프로젝트 이름**을 **config**로 설정했음에 유의해야 한다.
+  * 우리는 개발 초기에 프로젝트를 생성할 때 `django-admin startproject config .` 명령어를 사용하여<br/>메인 프로젝트의 이름이 **config**이다.  ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
 
-    * 이는 개발 초기에 프로젝트 생성 시 `django-admin startproject config .` 명령어를 사용했기 때문
-    * 자세한 내용은 [점프 투 장고 1-04](https://wikidocs.net/72377) 참고
 
 ## 5. runtime.txt 생성
 * Heroku 배포를 위해 runtime.txt 파일도 다음과 같이 생성해 준다.
