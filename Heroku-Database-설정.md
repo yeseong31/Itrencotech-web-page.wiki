@@ -1,0 +1,2 @@
+## 1. Heroku
+* 앞서 [Heroku로 Django Project 배포](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku%EB%A1%9C-Django-Project-%EB%B0%B0%ED%8F%AC)까지 수행한 상태에서 [Heroku Dashboard](https://dashboard.heroku.com/apps/)로 들어가 본인의 App을 확인해 보면 다음과 같은 화면이 생성되어 있다.
