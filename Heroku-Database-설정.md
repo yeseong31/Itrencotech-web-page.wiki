@@ -23,7 +23,7 @@
 
   ![image](https://user-images.githubusercontent.com/66625672/155997789-ef674a27-7641-468b-bb68-7aeb3dd303b1.png)
 
-* 이 값은 Django 프로젝트 내의 settings.py 영역을 수정하는 데 사용되므로 잘 기억해 놓자. (우리 프로젝트는 **my_settings.py**)
+* 이 값은 config/my_settings.py 영역(우리 프로젝트 기준)을 수정하는 데 사용되므로 잘 기억해 놓자.
 
   ```
   mysql://[사용자이름]:[비밀번호]@[호스트]/[DB이름]?reconnect=true
