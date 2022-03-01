@@ -32,4 +32,7 @@
     > configured in order for one master not to use the same key as the other, in all cases. We do this by configuring MySQL to skip certain keys, and by 
     > enforcing MySQL to use a specific offset for each key used. The reason why we use a value of 10 instead of 2 is for future development.
 
-  * 여담으로 증가 폭을 **10**으로 설정한 이유는 **_미래의 발전_** 때문이라고 한다. (흠...)
+  * 여담으로 증가 폭을 **10**으로 설정한 이유는 **_미래의 발전_**을 생각한 결과라고 한다.
+
+### 참고
+* [MySQL Auto increment primary key increases by 10](https://stackoverflow.com/questions/35909120/mysql-auto-increment-primary-key-increases-by-10)
