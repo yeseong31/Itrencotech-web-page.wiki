@@ -37,7 +37,7 @@
 ## ※ 중요: 프로젝트 수정 사항
 * 증가 폭이 10으로 고정된다는 것을 확인한 상태에서 우리 프로젝트에 대해 다시 생각해 봐야 할 부분이 있다.
 
-* 프로젝트를 구성하면서 우리는 `python manage.py shell` 명령어를 통해 다음의 쿼리문들을 작성한 적이 있다.
+* 우리는 프로젝트에서 테스트 및 데이터 삽입을 위해 `python manage.py shell` 명령어로 다음의 쿼리문들을 작성한 적이 있다.
 
   ```
   from itrencotech.models import Category
