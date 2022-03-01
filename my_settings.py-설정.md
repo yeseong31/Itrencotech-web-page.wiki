@@ -67,6 +67,8 @@
 * 이후 위에서 언급한 3가지 정보들에 대해 my_settings.py에 다음과 같이 작성한다.
 
   ```python
+  """my_settings.py"""
+
   DATABASES = {
       'default': {         
           'ENGINE': 'django.db.backends.mysql',   
