@@ -34,5 +34,5 @@
 
   * 여담으로 증가 폭을 **10**으로 설정한 이유는 **_미래의 발전_**을 생각한 결과라고 한다.
 
-### 참고
+### ※ 참고
 * [MySQL Auto increment primary key increases by 10](https://stackoverflow.com/questions/35909120/mysql-auto-increment-primary-key-increases-by-10)
