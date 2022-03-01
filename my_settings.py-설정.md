@@ -1,5 +1,5 @@
 ## settings.py
-* Django 프로젝트 App 생성을 위해 `django-admin startproject [App이름] .` 명령어를 입력하면 아래 사진과 같이 5가지의 .py 파일이 생성된다.
+* Django App 생성을 위해 `django-admin startproject [App이름] .` 명령어를 입력하면 5가지의 **.py** 파일이 생성된다.
 
   ![image](https://user-images.githubusercontent.com/66625672/156121749-a1f70abe-107f-4406-8b2d-55fb027092ee.png)
 
