@@ -1,6 +1,6 @@
 # [🏠 Home](https://github.com/yeseong31/Itrencotech-web-page/wiki)
 
 # 🛠️ 개발 일지
+* [my_settings.py 설정](https://github.com/yeseong31/Itrencotech-web-page/wiki/my_settings.py-%EC%84%A4%EC%A0%95)
 * [Heroku로 Django Project 배포](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku%EB%A1%9C-Django-Project-%EB%B0%B0%ED%8F%AC)
 * [Heroku Database 설정](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku-Database-%EC%84%A4%EC%A0%95)
-* [my_settings.py 설정](https://github.com/yeseong31/Itrencotech-web-page/wiki/my_settings.py-%EC%84%A4%EC%A0%95)
