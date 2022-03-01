@@ -111,9 +111,9 @@
 * 이때 App의 이름은 Django 프로젝트의 이름이 아니라 **Heroku Dashboard에 등록되는 App의 이름**이다.
   * 여기서는 **itrencotech-makeit**으로 한다.
 
-  ```
-  heroku create itrencotech-makeit
-  ```
+    ```
+    heroku create itrencotech-makeit
+    ```
 
 * 이후 [Heroku Dashboard](https://dashboard.heroku.com/apps)에 들어가면 등록한 이름의 App이 생성되어 있다.
 
