@@ -96,8 +96,6 @@
   }
   ```
 
--
-
 ## ※ 중요
 * 우리 프로젝트는 Heroku 배포를 위해 [ClearDB 설정 과정](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku-Database-%EC%84%A4%EC%A0%95#2-cleardb-mysql-%EC%84%A4%EC%A0%95-%EA%B0%92-%ED%99%95%EC%9D%B8)이 추가적으로 있으니 참고할 것
 
