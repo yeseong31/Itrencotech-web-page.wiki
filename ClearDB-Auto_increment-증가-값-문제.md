@@ -84,7 +84,7 @@
 * DB Tool을 이용하거나 다음의 SQL 문을 쿼리 창에 입력하여 인덱스 값을 수정한다.
 
   ```mysql
-  UPDATE `[호스트]`.`category` SET `category_index`='8' WHERE  `category_index`=71;
+  UPDATE category SET category_index=8 WHERE category_index=71;
   ```
 
   ![image](https://user-images.githubusercontent.com/66625672/156135264-e34a7448-3380-4726-a667-f15e2373a525.png)
