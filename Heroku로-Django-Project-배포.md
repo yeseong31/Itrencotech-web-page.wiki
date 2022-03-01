@@ -80,7 +80,7 @@
   * **README.md**, **requirements.txt**와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
   * Procfile은 **확장자가 없는 파일**로 생성해야 한다.
   * 우리의 메인 프로젝트의 이름은 **config**이다.
-    * 프로젝트를 생성할 당시 `django-admin startproject config .` 명령어로 App을 생성했기 때문 ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
+    * 프로젝트 초기에 `django-admin startproject config .` 명령어로 App을 생성했기 때문 ([점프 투 장고 1-04](https://wikidocs.net/72377) 참고)
 
 ## 5. runtime.txt 생성
 * Heroku 배포를 위해 runtime.txt 파일도 다음과 같이 생성해 준다.
