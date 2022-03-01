@@ -17,10 +17,7 @@
 * 코드 작성에 앞서 `.gitignore` 파일에 다음의 내용을 추가한다.
 
   ```
-  """.gitignore"""
-  
   my_settings.py
-
   ```
 
 * my_settings.py에 추가되는 정보는 `DATABASES`, `SECRET_KEY`, `EMAIL`(추가 설정), 이렇게 3가지이다.
