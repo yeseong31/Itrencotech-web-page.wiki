@@ -16,7 +16,7 @@
 
   ![image](https://user-images.githubusercontent.com/66625672/156129079-3df3e5d7-b44b-48dd-a4cd-756ca0dc21a2.png)
 
-* 이에 다음의 쿼리문으로 설정 값을 1로 수정했지만, 데이터가 저장될 때 id 값이 증가하는 폭은 그대로였다.
+* 이에 다음의 쿼리문으로 설정 값을 1로 수정했지만, _데이터가 저장될 때 id 값이 증가하는 폭은 그대로였다._
 
   ```mysql
   SET @@AUTO_INCREMENT_INCREMENT=1;
@@ -32,4 +32,4 @@
     > configured in order for one master not to use the same key as the other, in all cases. We do this by configuring MySQL to skip certain keys, and by 
     > enforcing MySQL to use a specific offset for each key used. The reason why we use a value of 10 instead of 2 is for future development.
 
-  * 여담으로 증가 폭을 **10**으로 설정한 이유는 미래의 발전 때문이라고 한다. (흠...)
+  * 여담으로 증가 폭을 **10**으로 설정한 이유는 **_미래의 발전_** 때문이라고 한다. (흠...)
