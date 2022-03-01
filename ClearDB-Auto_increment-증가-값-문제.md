@@ -25,7 +25,7 @@
 
 * 이 현상에 대해서는 [ClearDB FAQs](https://w2.cleardb.net/faqs/#general_16)에서 확인할 수 있다.
   * ClearDB 측에서 한 master와 다른 master가 동일한 PK를 사용하지 않도록 조치를 취한 것일 뿐, 큰 문제가 있는 것을 아니라고 한다.
-  * 여담으로 증가 폭을 **10**으로 설정한 이유는 미래의 발전 때문이라고 한다. (흠...)
+  * 여담으로 증가 폭을 **10**으로 설정한 이유는 미래의 발전 때문이라고 한다. (흠...)<br/>
 
   > When I use auto_increment keys (or sequences) in my database, they increment by 10 with varying offsets. Why?
   >
