@@ -1,5 +1,5 @@
 ## 1. Heroku Dashboard 확인
-* 앞서 [Heroku로 Django Project 배포](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku%EB%A1%9C-Django-Project-%EB%B0%B0%ED%8F%AC)까지 수행한 상태에서 [Heroku Dashboard](https://dashboard.heroku.com/apps/)로 들어가 
+* 앞서 [Heroku로 Django Project 배포](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku%EB%A1%9C-Django-Project-%EB%B0%B0%ED%8F%AC)까지 수행한 상태에서 [Heroku Dashboard](https://dashboard.heroku.com/apps/)로 들어가<br/>
 본인의 App을 확인해 보면 다음과 같이 App에 대한 전반적인 내용을 확인할 수 있다.
 
   ![image](https://user-images.githubusercontent.com/66625672/155992954-d819656f-93b9-4a02-ab85-a574b1766b3e.png)
@@ -78,7 +78,7 @@
   ![image](https://user-images.githubusercontent.com/66625672/155999690-c0e23750-714f-4a8b-960b-11f9689619b8.png)
 
 ### ※ 중요 
-* Django 프로젝트의 내용 수정에 앞서 위의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 한다.
+* Django 프로젝트 수정에 앞서 위의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 한다.
 
   ```
   pip install mysqlclient
