@@ -1,4 +1,4 @@
-## Heroku ClearDB Auto_increment
+## Heroku ClearDB Auto_increment 문제
 * 앞서 Django 프로젝트 배포를 위해 [Heroku 설정](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku%EB%A1%9C-Django-Project-%EB%B0%B0%ED%8F%AC)과 MySQL 사용을 위한 [ClearDB 설정](https://github.com/yeseong31/Itrencotech-web-page/wiki/Heroku-Database-%EC%84%A4%EC%A0%95)을 진행했다.
 
 * DB 설정이 정상적으로 완료된 상태에서 테이블에 데이터 삽입 시 다음과 같이 **id 값이 10씩 증가**하는 현상이 발생했다.
@@ -34,5 +34,57 @@
 
   * 여담으로 증가 폭을 **10**으로 설정한 이유는 **_미래의 발전_** 을 생각한 결과라고 한다.
 
-### ※ 참고
-* [MySQL Auto increment primary key increases by 10](https://stackoverflow.com/questions/35909120/mysql-auto-increment-primary-key-increases-by-10)
+## ※ 중요: 프로젝트 수정 사항
+* 증가 폭이 10으로 고정된다는 것을 확인한 상태에서 우리 프로젝트에 대해 다시 생각해 봐야 할 부분이 있다.
+
+* 프로젝트를 구성하면서 우리는 `python manage.py shell` 명령어를 통해 다음의 쿼리문들을 작성한 적이 있다.
+
+  ```
+  from itrencotech.models import Category
+  q = Category(category_main='onlyidea', category_sub='product_design')
+  q.save()
+  q = Category(category_main='onlyidea', category_sub='machine_system_design')
+  q.save()
+  q = Category(category_main='onlyidea', category_sub='HW_mechanical_design')
+  q.save()
+  q = Category(category_main='prototyping', category_sub='3Dprinting')
+  q.save()
+  q = Category(category_main='prototyping', category_sub='mockup_CNC')
+  q.save()
+  q = Category(category_main='prototyping', category_sub='parts_CNC')
+  q.save()
+  q = Category(category_main='prototyping', category_sub='smart_digital_mold')
+  q.save()
+  q = Category(category_main='protoduction', category_sub='injection_mold')
+  q.save()
+  q = Category(category_main='protoduction', category_sub='injection_molding')
+  q.save()
+  q = Category(category_main='protoduction', category_sub='sheet_metal_bending')
+  q.save()
+  quit()
+  ```
+
+  ```
+  from itrencotech.models import Portfolio, Category
+  q = Portfolio(category_index=Category.objects.get(category_index=1), portfolio_img='12yC5SuZ6UMGO80Q53_QKCTn9-63XuUFE', content='제품 디자인 01')
+  q.save()
+  q = Portfolio(category_index=Category.objects.get(category_index=1), portfolio_img='1EYcvguLXWp4NLl0AvEfLmYDdraYjmSyN', content='제품 디자인 02')
+  q.save()
+  q = Portfolio(category_index=Category.objects.get(category_index=1), portfolio_img='1CGrsu_AINPreoAd6ytdeSl22I2rUJgh7', content='제품 디자인 03')
+  q.save()
+  ```
+
+* 쿼리문의 결과로 `category` 테이블과 `portfolio` 테이블에 데이터들이 정상적으로 삽입되지만,
+`category` 테이블의 경우 이들의 **인덱스 값**이 10씩 증가하는 형태로 나타나기 때문에 **_주문 과정_** 등에서 문제가 생길 수 있다.
+
+  ![image](https://user-images.githubusercontent.com/66625672/156134765-2f9b1ee0-49b1-4803-ac27-7a590ca7f1c6.png)
+
+* 따라서 위의 쿼리문 수행 직후 `category` 테이블에 저장된 인덱스 값을 아래처럼 원래 의도했던 값들로 수정하는 작업이 필요하다.
+
+  ![image](https://user-images.githubusercontent.com/66625672/156135264-e34a7448-3380-4726-a667-f15e2373a525.png)
+
+* DB Tool을 이용하거나 다음의 SQL 문을 쿼리 창에 입력하여 인덱스 값을 수정한다.
+
+  ```mysql
+  UPDATE `[호스트]`.`category` SET `category_index`='8' WHERE  `category_index`=71;
+  ```
