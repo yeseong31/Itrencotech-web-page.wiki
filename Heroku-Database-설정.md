@@ -80,7 +80,7 @@
   ![image](https://user-images.githubusercontent.com/66625672/156101132-98ef02f4-6687-439c-96b8-eeae9d6e0c51.png)
 
 
-### ※ 중요 
+## ※ 중요 
 * Django 프로젝트 수정에 앞서 위의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 함
 
   ```
