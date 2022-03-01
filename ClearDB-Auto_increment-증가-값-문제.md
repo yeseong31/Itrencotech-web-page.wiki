@@ -24,11 +24,12 @@
   ```
 
 * 이 현상에 대해서는 [ClearDB FAQs](https://w2.cleardb.net/faqs/#general_16)에서 확인할 수 있다.
-  * ClearDB 측에서 한 master와 다른 master가 동일한 PK를 사용하지 않도록 조치를 취한 것일 뿐, 큰 문제가 있는 것을 아니라고 한다.
-  * 여담으로 증가 폭을 **10**으로 설정한 이유는 미래의 발전 때문이라고 한다. (흠...)<br/>
+  * master 간 동일한 PK를 사용하지 않도록 ClearDB에서 조치를 취한 것일 뿐, 큰 문제가 있는 것을 아니라고 한다.
 
     > When I use auto_increment keys (or sequences) in my database, they increment by 10 with varying offsets. Why?
     >
     > ClearDB uses circular replication to provide master-master MySQL support. As such, certain things such as auto_increment keys (or sequences) must be 
     > configured in order for one master not to use the same key as the other, in all cases. We do this by configuring MySQL to skip certain keys, and by 
     > enforcing MySQL to use a specific offset for each key used. The reason why we use a value of 10 instead of 2 is for future development.
+
+  * 여담으로 증가 폭을 **10**으로 설정한 이유는 미래의 발전 때문이라고 한다. (흠...)
