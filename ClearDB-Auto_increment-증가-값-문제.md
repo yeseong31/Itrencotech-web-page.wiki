@@ -79,12 +79,12 @@
 
   ![image](https://user-images.githubusercontent.com/66625672/156134765-2f9b1ee0-49b1-4803-ac27-7a590ca7f1c6.png)
 
-* 따라서 위의 쿼리문 수행 직후 `category` 테이블에 저장된 인덱스 값을 아래처럼 원래 의도했던 값들로 수정하는 작업이 필요하다.
-
-  ![image](https://user-images.githubusercontent.com/66625672/156135264-e34a7448-3380-4726-a667-f15e2373a525.png)
+* 따라서 위의 쿼리문 수행 직후 `category` 테이블에 저장된 인덱스 값을 원래 의도했던 값들로 수정하는 작업이 필요하다.
 
 * DB Tool을 이용하거나 다음의 SQL 문을 쿼리 창에 입력하여 인덱스 값을 수정한다.
 
   ```mysql
   UPDATE `[호스트]`.`category` SET `category_index`='8' WHERE  `category_index`=71;
   ```
+
+  ![image](https://user-images.githubusercontent.com/66625672/156135264-e34a7448-3380-4726-a667-f15e2373a525.png)
