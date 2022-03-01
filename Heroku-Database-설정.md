@@ -18,7 +18,7 @@
 * 우리 프로젝트에서는 MySQL을 사용했기 때문에 **ClearDB MySQL**만을 남겨두고, Heroku Postgres는 Detach 시켰다.
 
 ## 2. ClearDB MySQL 설정 값 확인
-* App 메인 화면에서 `Settings` ▶ `Config Vars` ▶ `Reveal Config Vars`를 클릭해서 **CLEARDB_DATABASE_URL** 값을 확인한다. 
+* App 메인 화면에서 `Settings` ▶ `Config Vars` ▶ `Reveal Config Vars`로 **CLEARDB_DATABASE_URL** 값을 확인한다. 
 
   ![image](https://user-images.githubusercontent.com/66625672/155997789-ef674a27-7641-468b-bb68-7aeb3dd303b1.png)
 
