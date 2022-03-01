@@ -81,8 +81,10 @@
 
 
 ### ※ 중요 
-* Django 프로젝트 수정에 앞서 위의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 한다.
+* Django 프로젝트 수정에 앞서 위의 내용을 진행하기 위해서는 `mysqlclient` 라이브러리가 설치되어 있어야 함
 
   ```
   pip install mysqlclient
   ```  
+
+* Heroku ClearDB 사용 시 Auto_increment와 관련하여 유의해야 할 점이 있음([ClearDB Auto_increment 증가 값 문제](https://github.com/yeseong31/Itrencotech-web-page/wiki/ClearDB-Auto_increment-%EC%A6%9D%EA%B0%80-%EA%B0%92-%EB%AC%B8%EC%A0%9C) 참고)
