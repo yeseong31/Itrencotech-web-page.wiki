@@ -13,6 +13,6 @@
 ## my_settings.py
 * my_settings.py에 추가되는 정보는 다음의 3가지이다.
   * DATABASES
-    - 
+    - ㄴㅇㅁㄹ
 
 
