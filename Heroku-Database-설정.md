@@ -9,7 +9,7 @@
   ![image](https://user-images.githubusercontent.com/66625672/155993381-9a62812f-7fd7-4bf9-a981-0b54d22b9270.png)
 
 * 나같은 경우 위의 사진과 같이 ClearDB MySQL과 Heroku Postgres가 Add-on 된 상태였다.
-  * 이유는 잘 모르겠지만 이전에 Heroku 설정 당시 기존에 사용하던 MySQL에 대한 내용을 수정하지 않은 것이 영향이 있지 않았을까 싶다(물론 확실하진 않음).
+  * 이유는 잘 모르겠지만 이전에 Heroku 설정 당시<br/>기존에 사용하던 MySQL에 대한 내용을 수정하지 않은 것이 영향이 있지 않았을까 싶다(물론 확실하진 않음).
 
 * Add-on 된 DB에 대한 정보는 Terminal 창에서 `heroku addons` 명령어를 통해서도 확인할 수 있다.
 
