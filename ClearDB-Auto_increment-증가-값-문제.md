@@ -8,7 +8,7 @@
 >  
 > ![image](https://user-images.githubusercontent.com/66625672/156128170-a5ffbf2a-35ee-42e1-9c0e-2acd52fa3633.png)
 
-* 아래의 쿼리문으로 데이터베이스 설정을 확인한 결과 `@@AUTO_INCREMENT_INCREMENT` 값이 **10**으로 설정되어 있는 것을 알 수 있었다.
+* 아래의 쿼리문으로 데이터베이스 설정을 확인한 결과 `@@AUTO_INCREMENT_INCREMENT` 설정 값을 확인할 수 있었다.
 
   ```mysql
   SELECT @@AUTO_INCREMENT_INCREMENT;
@@ -16,5 +16,19 @@
 
   ![image](https://user-images.githubusercontent.com/66625672/156129079-3df3e5d7-b44b-48dd-a4cd-756ca0dc21a2.png)
 
-* 
+* 이에 다음의 쿼리문으로 설정 값을 1로 수정했지만, 데이터가 저장될 때 id 값이 증가하는 폭은 그대로였다.
 
+  ```mysql
+  SET @@AUTO_INCREMENT_INCREMENT=1;
+  SELECT @@AUTO_INCREMENT_INCREMENT;
+  ```
+
+* 이 현상에 대해서는 [ClearDB FAQs](https://w2.cleardb.net/faqs/#general_16)에서 확인할 수 있다.
+  * ClearDB 측에서 한 master와 다른 master가 동일한 PK를 사용하지 않도록 조치를 취한 것일 뿐, 큰 문제가 있는 것을 아니라고 한다.
+  * 여담으로 증가 폭을 **10**으로 설정한 이유는 미래의 발전 때문이라고 한다. (흠...)
+
+  > When I use auto_increment keys (or sequences) in my database, they increment by 10 with varying offsets. Why?
+  >
+  > ClearDB uses circular replication to provide master-master MySQL support. As such, certain things such as auto_increment keys (or sequences) must be 
+  > configured in order for one master not to use the same key as the other, in all cases. We do this by configuring MySQL to skip certain keys, and by 
+  > enforcing MySQL to use a specific offset for each key used. The reason why we use a value of 10 instead of 2 is for future development.
