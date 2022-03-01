@@ -74,7 +74,7 @@
   q.save()
   ```
 
-* 쿼리문의 결과로 `category` 테이블과 `portfolio` 테이블에 데이터들이 정상적으로 삽입되지만,
+* 쿼리문의 결과로 `category` 테이블과 `portfolio` 테이블에 데이터들이 정상적으로 삽입되지만,<br/>
 `category` 테이블의 경우 이들의 **인덱스 값**이 10씩 증가하는 형태로 나타나기 때문에 **_주문 과정_** 등에서 문제가 생길 수 있다.
 
   ![image](https://user-images.githubusercontent.com/66625672/156134765-2f9b1ee0-49b1-4803-ac27-7a590ca7f1c6.png)
