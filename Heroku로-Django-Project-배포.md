@@ -71,10 +71,13 @@
 ## 4. Procfile 생성
 * Heroku에서 프로젝트를 돌리기 위해서는 Procfile 파일이 필요하다.
 * 프로젝트의 최상위 디렉터리에 **Procfile 파일**을 만들어 준다.
+* 본 명령은 Heroku Dashboard에서도 확인할 수 있다.
 
   ```
   web: gunicorn config.wsgi --log-file -
   ```
+
+  <img width="640" alt="image" src="https://user-images.githubusercontent.com/66625672/159842716-32ed802f-5bbb-49bc-ba16-2dbc25f12270.png">
 
 ### ※ 주의할 점
 * **README.md**, **requirements.txt**와 같은 위치에 생성 ([The Procfile](https://devcenter.heroku.com/articles/procfile) 참고)
